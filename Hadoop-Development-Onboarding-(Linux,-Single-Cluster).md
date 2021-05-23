@@ -11,5 +11,8 @@ Before beginning, please ensure that you have the following tools installed, usi
 ## Tools and dependency managers
 - `java` (JDK >= 8)
 - `hadoop` (Hadoop version >= 2.7.1)
+- `ssh`
 
 ## Setup
+1. Java setup:
+  - Type `java -version` command in Terminal. If your Java Installation is successful, you will see the corresponding version. For example, 
