@@ -10,8 +10,8 @@ Before beginning, please ensure that you have the following tools installed, usi
 
 ## Tools and dependency managers
 - `java` (JDK >= 8)
-- `hadoop` (Hadoop version >= 2.7.1)
 - `ssh` (openssh-server)
+- `hadoop` (Hadoop version >= 2.7.1)
 
 ## Setup
 <ol>
@@ -62,3 +62,101 @@ Before beginning, please ensure that you have the following tools installed, usi
   Now your ssh configuration is ready. </li>
 </li>
 <li> Hadoop Setup </li>
+  <ul><li> Go to 
+
+  ```
+  <hadoop_directory>/etc/hadoop
+  ```
+  Replace &lt;hadoop_directory&gt; with your Hadoop installation location. </li>
+  <li> Open hadoop_env.sh
+  <ul><li>Set the java path in the file in the following, by removing the comment the line :
+
+  ```
+  export JAVA_HOME=
+  ```
+  (in Hadoop 3.3.0, this is line #54)
+  This would be in the following location (Do NOT add these to the end of your file): 
+
+  ```
+  # The java implementation to use. By default, this environment
+  # variable is REQUIRED on ALL platforms except OS X!
+  export JAVA_HOME=<jdk_location>
+  ```
+  (in Hadoop 3.3.0, this is line #52-54)
+  Replace &lt;jdk_location&gt; with the location of your Java installation.
+  Save the file. </li></ul></li>
+  <li> Open core_site.xml <ul><li>
+  Replace the configuration tags with:
+
+  ```
+  <configuration>
+    <property>
+      <name>fs.default.name</name>
+      <value>hdfs://localhost:9000</value>
+    </property>
+  </configuration>
+  ```
+  Save the file.</li></ul></li>
+  <li> Open hdfs_site.xml <ul><li>
+  Replace the configuration tags with:
+
+  ```
+  <configuration>
+    <property>
+      <name>dfs.replication</name>
+      <value>1</value>
+    </property>
+    <property>
+      <name>dfs.name.dir</name>
+      <value>file:///{hdfs_location}/hdfs/namenode</value>
+    </property>
+    <property>
+      <name>dfs.data.dir</name>
+      <value>file:///{hdfs_location}/hdfs/datanode</value>
+    </property>
+  </configuration>
+  ```
+  </li><li>
+  Replace {hdfs_location} with the directory containing hdfs. If the directory doesn't exist, it will be created. For example: {hdfs_location} = /home/{username}/hadoop_tmp, where username is the username of the computer. </li>
+  <li> Save the file. </li></ul></li>
+  <li> Open mapred_site.xml <ul><li> Replace the configuration tags with the following:
+
+```
+<configuration>
+  <property>
+    <name>mapreduce.framework.name</name>
+    <value>yarn</value>
+  </property>
+  <property>
+    <name>yarn.app.mapreduce.am.env</name>
+    <value>HADOOP_MAPRED_HOME={path_to_hadoop_installation}</value>
+  </property>
+  <property>
+    <name>mapreduce.map.env</name>
+    <value>HADOOP_MAPRED_HOME={path_to_hadoop_installation}</value>
+  </property>
+  <property>
+    <name>mapreduce.reduce.env</name>
+    <value>HADOOP_MAPRED_HOME={path_to_hadoop_installation}</value>
+  </property>
+</configuration>
+  ```
+  </li><li> Replace {path_to_hadoop_installation} with the path of your hadoop installation. </li>
+  <li> Save the file. </li></ul></li>
+  <li> Open yarn_site.xml <ul><li> 
+  Replace the configuration tags with the following:
+
+  ```
+  <configuration>
+    <!-- Site specific YARN configuration properties -->
+    <property>
+      <name>yarn.nodemanager.aux-services</name>
+      <value>mapreduce_shuffle</value>
+    </property>
+    <property>
+      <name>yarn.nodemanager.vmem-check-enabled</name>
+      <value>false</value>
+    </property>
+  </configuration>
+  ```
+  Save the file. </li></ul></li>
