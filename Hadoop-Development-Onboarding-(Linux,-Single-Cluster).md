@@ -117,7 +117,7 @@ Before beginning, please ensure that you have the following tools installed, usi
   </configuration>
   ```
   </li><li>
-  Replace {hdfs_location} with the directory containing hdfs. If the directory doesn't exist, it will be created. For example: {hdfs_location} = /home/{username}/hadoop_tmp, where username is the username of the computer. </li>
+  Replace {hdfs_location} with the directory containing hdfs. For example: {hdfs_location} = /home/{username}/hadoop_tmp, where username is the username of the computer. You can create this directory if it does not exist. </li>
   <li> Save the file. </li></ul></li>
   <li> Open mapred_site.xml <ul><li> Replace the configuration tags with the following:
 
@@ -160,3 +160,27 @@ Before beginning, please ensure that you have the following tools installed, usi
   </configuration>
   ```
   Save the file. </li></ul></li>
+  <li> Creating the HDFS directories <ol><li>
+  Create the directories using: 
+
+```
+sudo mkdir -p {hdfs_directory}/hdfs/namenode
+sudo mkdir -p {hdfs_directory}/hdfs/datanode
+```
+Replace {hdfs_directory} with the location of {hdfs_location} mentioned while editing hdfs_site.xml,
+
+In the following steps, replace {hdfs_directory} with this location.
+</li><li>
+Give all permissions recursively to this {hdfs_directory} using (don't forget to perform the above replacement!):
+
+```
+sudo chmod 777 -R {hdfs_directory}
+```
+</li><li>
+Format the namenode using:
+
+```
+hdfs namenode -format
+```
+</li></ol></li>
+<li> Finally, add a few configuration lines to your ~/.bashrc file (in your home directory).
