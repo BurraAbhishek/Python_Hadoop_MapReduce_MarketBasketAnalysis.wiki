@@ -183,4 +183,28 @@ Format the namenode using:
 hdfs namenode -format
 ```
 </li></ol></li>
-<li> Finally, add a few configuration lines to your ~/.bashrc file (in your home directory).
+<li> Finally, add a few configuration lines to your ~/.bashrc file (in your home directory): <ul><li> Opening the file requires elevated privileges! Open the file as a super user using your favorite text editor.
+</li><li>
+Add the following to the end of the file:
+
+```
+# Hadoop path setting
+export HADOOP_HOME=<hadoop_directory_location>/hadoop
+export HADOOP_CONF_DIR=<hadoop_directory_location>/hadoop/etc/hadoop
+export HADOOP_COMMON_HOME=$HADOOP_HOME
+export HADOOP_MAPRED_HOME=$HADOOP_HOME
+export HADOOP_HDFS_HOME=$HADOOP_HOME
+export HADOOP_YARN_HOME=$HADOOP_HOME
+export HADOOP_OPTS="-Djava.library.path=$HADOOP_HOME/lib/native"
+export HADOOP_COMMON_LIB_NATIVE_DIR=$HADOOP_HOME/lib/native
+export PATH=$PATH:$HADOOP_HOME/sbin:$HADOOP_HOME/bin
+```
+Replace the &lt;hadoop_directory_location&gt; with the location of your hadoop installation.
+</li><li> Either run
+
+```
+source ~/.bashrc
+```
+or restart your system.
+</li></ul></li>
+<li> Verify correct setup <ul><li> In your terminal, type hd</li><li> Press Tab </li><li> Now, press Tab+Enter </li><li> If you can see entries like hd, hdfs, hdfs.cmd, hdparm and any other entries, your Hadoop setup is ready! </li></ul></li></ul>
