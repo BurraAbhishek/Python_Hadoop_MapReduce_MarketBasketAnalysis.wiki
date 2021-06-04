@@ -32,3 +32,50 @@ $ jps
 3193 Jps
 2397 NameNode
 ```
+
+## Preparing the code
+Hadoop Streaming runs executable mappers and reducers. These codes are not currently executables.
+
+For each of the 4 Python files in the directory, add an interpreter in the beginning and leave a line after that (differs across platforms). 
+
+For example,
+```
+#!/usr/bin/python
+
+# Rest of the Python code
+```
+
+The first two bytes #! indicates that the Unix/Linux program loader should interpret the rest of the line as a command to launch the interpreter with which the program is executed. For example, #!/usr/bin/python runs python code with the python executable in /usr/bin.
+
+Then for each of the files, run the following commands (This actually converts the files into executables):
+```
+chmod +x mapper.py
+chmod +x reducer.py
+chmod +x nextpass.py
+chmod +x reset.py
+```
+
+## Preparing a dataset
+You can either use the dataset generator included here or download a dataset available online. (If you choose the latter, please abide by the licensing conditions if any).
+
+Upload the dataset into HDFS.
+
+For example, if the dataset is `~/src/csv_dataset.csv` and the destination in HDFS is `/dataset/` (The directory is not created), where `~/src` is the present working directory where the commands are executed, then the following command copies the dataset into HDFS:
+```
+hdfs dfs -mkdir /dataset
+hdfs dfs -put csv_dataset.csv /dataset/csv_dataset.csv
+```
+Note that the name of the files need not be the same while using `hdfs dfs -put`.
+
+## HDFS using GUI
+HDFS can be accessed using a web browser. If default settings are used, then the URL
+```
+localhost:9870
+```
+should open the HDFS.
+
+This URL may differ for different Hadoop configurations.
+
+To browse the file system, go to Utilities, then select 'Browse the file system'.
+
+## Running the MapReduce code
