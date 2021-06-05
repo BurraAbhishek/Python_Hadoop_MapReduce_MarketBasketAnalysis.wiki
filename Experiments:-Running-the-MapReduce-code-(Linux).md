@@ -90,14 +90,48 @@ hadoop jar $HADOOP_HOME/share/hadoop/tools/lib/hadoop-streaming-3.3.0.jar \
 -libjars custom.jar \
 -file apriori_settings.json \
 -file discarded_items.txt \
--input csv_dataset.csv \
+-input /dataset/csv_dataset.csv \
 -mapper mapper.py \
 -reducer reducer.py \
 -output /output1 \
 -outputformat CustomMultiOutputFormat
 ```
+Replace:
+- mapper.py with the full path of the mapper file
+- reducer.py with the full path of the reducer file
 Replace if different:
 - The version in the jar file from 3.3.0 to your jar file version.
-- $HADOOP_HOME with its value (Hadoop location)
 - csv_dataset.csv with the dataset in HDFS
 - /output1 with the location in HDFS where you want to store the output.
+
+When the MapReduce code executes successfully, inside the directory /output1 in HDFS (in this case, it is output1), there will be 3 files:
+- _SUCCESS
+- frequent
+- discarded
+
+To see the frequent itemsets: go to frequent and download part-00000.
+
+To see the discarded itemsets: go to discarded and download part-00000.
+
+To run the next pass more efficiently, it is recommended to copy the list of discarded itemsets to your present working directory. The steps are as follows:
+1. Either move or delete the existing `part-00000` file. In this case, the file is deleted using:
+```
+rm part-00000
+```
+
+2. Copy the file from HDFS using:
+```
+hdfs dfs -copyToLocal /output1/part-00000
+```
+This command copies the file in hdfs://output1/part-00000 to the present working directory.
+
+Now configure to run the next pass using
+```
+./nextpass.py
+```
+
+Repeat these steps of running the MapReduce code until:
+- The desired output is obtained in frequent itemsets.
+- No more frequent itemsets are obtained.
+
+## Shutting down HDFS
