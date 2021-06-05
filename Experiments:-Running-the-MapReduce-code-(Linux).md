@@ -122,7 +122,7 @@ rm part-00000
 
 2. Copy the file from HDFS using:
 ```
-hdfs dfs -copyToLocal /output1/part-00000
+hdfs dfs -copyToLocal /output1/discarded/part-00000
 ```
 This command copies the file in hdfs://output1/part-00000 to the present working directory.
 
