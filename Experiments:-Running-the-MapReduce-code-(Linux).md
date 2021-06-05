@@ -99,6 +99,7 @@ hadoop jar $HADOOP_HOME/share/hadoop/tools/lib/hadoop-streaming-3.3.0.jar \
 Replace:
 - mapper.py with the full path of the mapper file
 - reducer.py with the full path of the reducer file
+
 Replace if different:
 - The version in the jar file from 3.3.0 to your jar file version.
 - csv_dataset.csv with the dataset in HDFS
@@ -135,3 +136,9 @@ Repeat these steps of running the MapReduce code until:
 - No more frequent itemsets are obtained.
 
 ## Shutting down HDFS
+
+These two commands stop the YARN service and HDFS respectively:
+```
+stop-yarn.sh
+stop-dfs.sh
+```
