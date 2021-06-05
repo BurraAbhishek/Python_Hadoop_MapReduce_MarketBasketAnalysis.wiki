@@ -1,6 +1,7 @@
 The following experiments were conducted on Linux Mint 20 Cinnamon having 2 processors, 5.5 GB RAM and 70 GB storage. For each of the experiments, these commands are agnostic of the platform in which Hadoop was set up, unless mentioned otherwise. In addition to that, each of these experiments have the following assumptions:
 - The username is burraabhishek
 - The present working directory is `~/src`. The entire src directory of this repository was cloned to the home directory in the Linux machine.
+- The Hadoop version is Hadoop 3.3.0
 - All the directories in the Hadoop Distributed File System differ across various development environments
 
 These values differ across various development environments. Replace these values wherever necessary.
@@ -27,11 +28,14 @@ start-yarn.sh: Starts Hadoop YARN (Yet Another Resource Manager). YARN manages c
 To check the status of the Hadoop daemons, type the command `jps`. jps is Java Virtual Machine Process Status Tool. For example:
 ```
 $ jps
-2487 DataNode
-2632 SecondaryNameNode
-3193 Jps
-2397 NameNode
+2560 NodeManager
+2706 Jps
+2453 ResourceManager
+2021 DataNode
+2168 SecondaryNameNode
+1930 NameNode
 ```
+Ensure that all five daemons and Jps are available. The numbers on the left are the process IDs and may differ across environments.
 
 ## Preparing the code
 Hadoop Streaming runs executable mappers and reducers. These codes are not currently executables.
@@ -79,3 +83,21 @@ This URL may differ for different Hadoop configurations.
 To browse the file system, go to Utilities, then select 'Browse the file system'.
 
 ## Running the MapReduce code
+
+The command to execute the MapReduce code is:
+```
+hadoop jar $HADOOP_HOME/share/hadoop/tools/lib/hadoop-streaming-3.3.0.jar \
+-libjars custom.jar \
+-file apriori_settings.json \
+-file part-00000.txt \
+-input csv_dataset.csv \
+-mapper mapper.py \
+-reducer reducer.py \
+-output /output1 \
+-outputformat CustomMultiOutputFormat
+```
+Replace if different:
+- The version in the jar file from 3.3.0 to your jar file version.
+- $HADOOP_HOME with its value (Hadoop location)
+- csv_dataset.csv with the dataset in HDFS
+- /output1 with the location in HDFS where you want to store the output.
