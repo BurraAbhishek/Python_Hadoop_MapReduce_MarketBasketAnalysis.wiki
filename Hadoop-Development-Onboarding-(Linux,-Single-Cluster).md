@@ -9,7 +9,7 @@ Before beginning, please ensure that you have the following tools installed, usi
 - A CPU with 64-bit architecture
 
 ## Tools and dependency managers
-- `java` (JDK >= 8)
+- `java` (JDK >= 8 and JDK <= 16*)
 - `ssh` (openssh-server)
 - `hadoop` (Hadoop version >= 2.7.1)
 
@@ -20,11 +20,12 @@ Before beginning, please ensure that you have the following tools installed, usi
 
   ```
   $ java -version
-  openjdk version "16.0.1" 2021-04-20
-  OpenJDK Runtime Environment (build 16.0.1+9-24)
-  OpenJDK 64-Bit Server VM (build 16.0.1+9-24, mixed mode, sharing)
+  openjdk version "15.0.2" 2021-01-19
+  OpenJDK Runtime Environment (build 15.0.2+7-27)
+  OpenJDK 64-Bit Server VM (build 15.0.2+7-27, mixed mode, sharing)
   ```
-  indicates that OpenJDK 16.0.1 was installed successfully into the user's computer.
+  indicates that OpenJDK 15.0.2 was installed successfully into the user's computer.
+  </li><li> *NOTE: JDK Version 16 is not supported by Hadoop as of 5 June 2021
   </li></ul>
 </li>
 <li> ssh setup <ul>
