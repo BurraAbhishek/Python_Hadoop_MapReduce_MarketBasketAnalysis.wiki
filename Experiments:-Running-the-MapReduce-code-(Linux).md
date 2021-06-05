@@ -89,7 +89,7 @@ The command to execute the MapReduce code is:
 hadoop jar $HADOOP_HOME/share/hadoop/tools/lib/hadoop-streaming-3.3.0.jar \
 -libjars custom.jar \
 -file apriori_settings.json \
--file part-00000 \
+-file discarded_items.txt \
 -input csv_dataset.csv \
 -mapper mapper.py \
 -reducer reducer.py \
