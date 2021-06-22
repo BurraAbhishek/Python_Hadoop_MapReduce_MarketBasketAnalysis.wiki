@@ -1,4 +1,4 @@
-The following experiments were conducted on Linux Mint 20 Cinnamon having 2 processors, 5.5 GB RAM and 70 GB storage. For each of the experiments, these commands are agnostic of the platform in which Hadoop was set up, unless mentioned otherwise. In addition to that, each of these experiments have the following assumptions:
+The following experiments were conducted on Linux Mint 20 Cinnamon having 2 processors, 5.5 GB RAM and 70 GB storage. For each of the experiments, these commands are agnostic of the platform in which Hadoop was set up, unless mentioned otherwise. In addition to that, each of these experiments shown in this page have the following assumptions:
 - The username is burraabhishek
 - The present working directory is `~/src`. The entire src directory of this repository was cloned to the home directory in the Linux machine.
 - The Hadoop version is Hadoop 3.3.0
@@ -16,6 +16,7 @@ start-yarn.sh
 ```
 
 For these experiments, it is recommended to open the Terminal from the present working directory and then run the above commands.
+
 start-dfs.sh: Starts the Distributed File System. This starts the following:
 - namenode (on localhost, unless otherwise specified)
 - datanodes
@@ -83,6 +84,8 @@ This URL may differ for different Hadoop configurations.
 To browse the file system, go to Utilities, then select 'Browse the file system'.
 
 ## Running the MapReduce code
+
+Hadoop MapReduce jobs are generally written in Java. Therefore, a jar (Java ARchive) file is required to run these jobs. In this case, the jobs are written in Python3 and the jar file used is hadoop-streaming.x.y.z.jar where x.y.z represents the Hadoop version.
 
 The command to execute the MapReduce code is:
 ```
