@@ -11,7 +11,11 @@ Before beginning, please ensure that you have the following tools installed, usi
 ## Tools and dependency managers
 - `java` (JDK >= 8 and JDK <= 16*)
 - `ssh` (openssh-server)
-- `hadoop` (Hadoop version >= 2.7.1)
+- `hadoop` (Hadoop version >= 2.7.1) (download the binary release)
+
+## NOTE
+If you are using 
+[jabba](https://github.com/shyiko/jabba/) to install java, your installation is located at `/home/<username>/.jabba/jdk/<version>/bin/java`. For example: `/home/username/.jabba/jdk/openjdk@1.15.0/bin/java`
 
 ## Setup
 <ol>
